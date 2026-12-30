@@ -154,7 +154,8 @@ if ($sort === 'compatibility' && $matchConditions) {
 }
 $sql = 'SELECT mp.user_id, mp.display_name, mp.gender, mp.city, mp.country, mp.education, mp.profession, mp.verification_status, mp.created_at, u.last_active_at, '
     . 'EXISTS(SELECT 1 FROM member_profile_photos ph WHERE ph.user_id=mp.user_id AND ph.review_status=\'approved\') AS has_photo, ' . $compatibilitySql
-    . ' FROM member_profiles mp JOIN users u ON u.id=mp.user_id WHERE u.account_status=\'active\' AND u.email_verified_at IS NOT NULL AND mp.phone_verified_at IS NOT NULL AND mp.moderation_status=\'approved\' AND mp.profile_status=\'active\'';
+    . ' FROM member_profiles mp JOIN users u ON u.id=mp.user_id WHERE u.account_status=\'active\' AND u.email_verified_at IS NOT NULL AND mp.moderation_status=\'approved\' AND mp.profile_status=\'active\'';
+if (phone_verification_enabled()) $sql .= ' AND mp.phone_verified_at IS NOT NULL';
 $viewerId=(int)$user['id'];
 $sql .= ' AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_user_id=? AND b.blocked_user_id=mp.user_id) OR (b.blocker_user_id=mp.user_id AND b.blocked_user_id=?))';
 $scopeParams=[$viewerId,$viewerId];

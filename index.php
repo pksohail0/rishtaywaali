@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/app/bootstrap.php';
+require __DIR__ . '/app/homepage-previews.php';
 $user = current_user($pdo);
 $plans = $pdo->query('SELECT code, title, monthly_price_pkr, access_level FROM plans WHERE active = 1 ORDER BY account_type, access_level')->fetchAll();
 page_start('Meet with intention', $user);
@@ -14,6 +15,7 @@ page_start('Meet with intention', $user);
   </div>
   <div class="hero-art"><div class="art-note">Thoughtful introductions<br><strong>Rooted in what matters</strong></div></div>
 </section>
+<?php require __DIR__ . '/app/homepage-preview-section.php'; ?>
 <section id="plans" class="section">
   <p class="eyebrow">Monthly plans</p><h2>Choose how you join Amanah</h2>
   <p class="muted">Payments are confirmed by Amanah staff in this MVP. Online payment processing is not connected.</p>

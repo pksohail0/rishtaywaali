@@ -31,6 +31,7 @@ page_start('Log in');
     <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
     <button class="button" type="submit">Log in</button>
   </form>
+  <p class="small"><a href="reset-password.php">Reset password</a></p>
   <p class="small">New to Amanah? <a href="register.php">Create an account</a></p>
 </section>
 <?php page_end(); ?>

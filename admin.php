@@ -81,6 +81,7 @@ page_start('Admin', $user);
 ?>
 <section class="section">
   <p class="eyebrow">Administration</p><h1>Pending payment approvals</h1>
+  <p><a href="dashboard.php">← Back to dashboard</a> · <a href="admin-reset.php">Reset administrator password</a></p>
   <p><a class="button secondary" href="admin-moderation.php">Review pending profiles</a> <a class="button secondary" href="admin-photo-review.php">Review pending profile photos</a> <a class="button secondary" href="admin-reports.php">Review reports</a> <a class="button secondary" href="admin-chat-review.php">Review held chat messages</a></p>
   <div class="notice">Confirm that payment was received before activating an account. Activation lasts one month from now.</div>
   <?php if ($notice !== ''): ?><div class="success"><?= e($notice) ?></div><?php endif; ?>

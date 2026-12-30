@@ -1,6 +1,10 @@
 <?php
 require __DIR__ . '/app/bootstrap.php';
 $user = require_login($pdo);
+if (!phone_verification_enabled()) {
+    header('Location: edit-profile.php');
+    exit;
+}
 if ($user['role'] !== 'member' || $_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(403);
     exit('Member phone verification is unavailable.');

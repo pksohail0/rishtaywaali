@@ -48,3 +48,17 @@
   .top .brand-logo { width: 120px; }
   .top nav { margin-left: auto; }
 }
+
+.home-profile-heading { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.home-profile-filter { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.home-profile-filter fieldset { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
+.home-profile-filter legend { font-size: 13px; }
+.home-profile-filter label { display: inline-flex; align-items: center; gap: 5px; margin: 0; }
+.home-profile-filter input { display: inline-block; width: auto; margin: 0; }
+.home-profile-filter select { margin: 0; min-width: 110px; }
+.home-profile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 160px)); gap: 14px; margin-top: 16px; }
+.home-profile-card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.home-profile-card img { display: block; width: 100%; height: auto; aspect-ratio: 8/9; object-fit: cover; }
+.home-profile-card strong { display: block; padding: 9px 10px; font-size: 14px; }
+#profile-login-dialog { margin: auto; max-width: calc(100% - 30px); color: var(--ink); }
+#profile-login-dialog form { margin-top: 12px; }

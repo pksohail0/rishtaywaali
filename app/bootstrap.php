@@ -248,6 +248,12 @@ function contains_abusive_content(string $text): bool
     return (bool)preg_match('/\b(?:fuck(?:ing|ed)?|shit(?:ty)?|bitch(?:es)?|asshole(?:s)?|bastard(?:s)?|cunt(?:s)?|kill you|hurt you|blackmail|threaten(?:ing)?|send nudes|sexual favors?)\b/i', $text);
 }
 
+function phone_verification_enabled(): bool
+{
+    global $privateConfig;
+    return is_callable($privateConfig['sms_sender'] ?? null);
+}
+
 function can_view_member_profile(PDO $pdo, array $viewer, array $profile): bool
 {
     $memberId = (int)($profile['user_id'] ?? 0);
@@ -258,7 +264,7 @@ function can_view_member_profile(PDO $pdo, array $viewer, array $profile): bool
         || ($profile['profile_status'] ?? '') !== 'active'
         || ($profile['moderation_status'] ?? '') !== 'approved'
         || empty($profile['email_verified_at'])
-        || empty($profile['phone_verified_at'])) return false;
+        || (phone_verification_enabled() && empty($profile['phone_verified_at']))) return false;
     if ($viewer['role'] === 'partner') return can_browse_profiles($pdo, $viewer) && !empty($profile['visible_to_partners']) && !empty($profile['partner_sharing']);
     if ($viewer['role'] === 'member') {
         $subscription = active_subscription($pdo, (int)$viewer['id']);
@@ -317,5 +323,5 @@ function page_end(): void
         . '<a href="info.php?page=terms">Terms</a><a href="info.php?page=privacy">Privacy</a>'
         . '<a href="info.php?page=refunds">Refunds</a><a href="info.php?page=contact">Contact</a>'
         . '<a href="info.php?page=help">Help / FAQ</a><a href="info.php?page=safety">Safety Center</a>'
-        . '<a href="info.php?page=guidelines">Community Guidelines</a></nav></footer></body></html>';
+        . '<a href="info.php?page=guidelines">Community Guidelines</a><a href="admin.php">Administration</a></nav></footer></body></html>';
 }

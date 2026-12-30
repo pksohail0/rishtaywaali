@@ -81,11 +81,11 @@ jobs:
           paths=(
             .htaccess app assets
             accept-wali.php admin-chat-review.php admin-moderation.php
-            admin-photo-review.php admin-reports.php admin.php chat.php
-            dashboard.php edit-profile.php index.php info.php
+            admin-photo-review.php admin-reports.php admin-reset.php admin.php chat.php
+            dashboard.php edit-profile.php homepage-photo.php index.php info.php
             interest-action.php interests.php invite-wali.php login.php logout.php
             messages.php profile-action.php profile-photo.php profile.php profiles.php
-            register.php request-phone-otp.php resend-verification.php shortlist.php
+            register.php request-phone-otp.php resend-verification.php reset-password.php shortlist.php
             upload-profile-photo.php verify-email.php verify-phone.php
             wali-dashboard.php wali-introductions.php wali-shortlist.php who-viewed-me.php
           )

@@ -96,7 +96,7 @@ page_start('My profile', $user);
 ?>
 <section class="form-card">
   <p class="eyebrow">Member profile</p><h1>My profile</h1>
-  <div class="notice">Every profile edit returns to administrator review before other people can view it. Choose the audiences below. Email and phone must be verified before sharing becomes available.</div>
+  <div class="notice">Every profile edit returns to administrator review before other people can view it. Choose the audiences below. Email<?= phone_verification_enabled() ? ' and phone' : '' ?> must be verified before sharing becomes available.</div>
   <h2>Profile completeness: <span id="completion-label"><?= $completeness ?>%</span></h2>
   <div class="meter" role="progressbar" aria-label="Profile completeness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= $completeness ?>"><span id="completion-bar" style="width:<?= $completeness ?>%"></span></div>
   <p class="small muted">Complete the profile fields below. Age is calculated from your date of birth.</p>
@@ -135,7 +135,7 @@ page_start('My profile', $user);
     <label class="check"><input type="checkbox" name="visible_to_members" value="1" <?= !empty($profile['visible_to_members'])?'checked':'' ?>> Members with an active Amanah membership</label>
     <label class="check"><input type="checkbox" name="visible_to_partners" value="1" <?= !empty($profile['visible_to_partners'])?'checked':'' ?>> Approved partners with an eligible active plan (Level 2 and 3)</label>
     <label class="check"><input type="checkbox" name="visible_to_wali" value="1" <?= !empty($profile['visible_to_wali'])?'checked':'' ?>> Walis I have invited and who accepted</label>
-    <p class="small muted">Level 2 partners do not see your phone number. Level 3 may see it after phone verification. Audience changes are reviewed before they take effect.</p>
+    <p class="small muted">Level 2 partners do not see your phone number. Level 3 may see it<?= phone_verification_enabled() ? ' after phone verification' : '' ?>. Audience changes are reviewed before they take effect.</p>
     <button class="button" type="submit">Save profile</button>
   </form>
 </section>
@@ -145,9 +145,11 @@ page_start('My profile', $user);
   <label class="check"><input type="checkbox" form="profile-form" name="blur_photos" value="1" <?= !empty($profile['blur_photos'])?'checked':'' ?>> Blur my approved photos for viewers</label>
   <label class="check"><input type="checkbox" form="profile-form" name="hide_photos" value="1" <?= !empty($profile['hide_photos'])?'checked':'' ?>> Hide my photos from everyone except me</label>
   <p>ID verification: <?= e(ucfirst($profile['verification_status'] ?? 'unverified')) ?> · Photo verification: <?= e(ucfirst($profile['photo_verification_status'] ?? 'unverified')) ?></p>
+  <?php if (phone_verification_enabled()): ?>
   <?php if (isset($_GET['phone_verified'])): ?><p class="success">Phone verified. Your profile is queued for review.</p><?php endif; ?>
   <?php if (isset($_GET['phone_error'])): ?><p class="alert"><?php $phoneErrors=['missing'=>'Save a phone number first.','wait'=>'Wait one minute before requesting another code.','unconfigured'=>'SMS delivery is not configured; no code was sent.','format'=>'Use an international number such as +923001234567.','delivery'=>'SMS delivery failed; try again later.']; echo e($phoneErrors[(string)$_GET['phone_error']] ?? 'Phone verification could not be started.'); ?></p><?php endif; ?>
   <?php if (empty($profile['phone_verified_at'])): ?><p>Phone status: not verified.</p><form method="post" action="request-phone-otp.php"><?= csrf_field() ?><button class="button secondary" type="submit">Send phone verification code</button></form><?php else: ?><p class="success">Phone verified.</p><?php endif; ?>
+  <?php endif; ?>
   <?php if ($photoCount >= 5): ?><p>You have reached the five-photo limit.</p><?php else: ?>
   <form method="post" action="upload-profile-photo.php" enctype="multipart/form-data">
     <?= csrf_field() ?><label>Choose a JPG, PNG, or WebP image<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label>
