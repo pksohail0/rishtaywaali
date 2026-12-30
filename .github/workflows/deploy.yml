@@ -1,0 +1,87 @@
+name: Deploy Rishtaywaali to cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Apply changes to the live site instead of previewing them
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rishtaywaali-cpanel
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check PHP syntax
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n 1 php -l
+
+  deploy:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.CPANEL_DEPLOY_READY == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      APPLY_DEPLOYMENT: ${{ github.event_name == 'push' || inputs.deploy }}
+      CPANEL_DEPLOY_READY: ${{ vars.CPANEL_DEPLOY_READY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Preview or sync the website
+        env:
+          CPANEL_SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          CPANEL_KNOWN_HOSTS: ${{ secrets.CPANEL_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          if [[ "$APPLY_DEPLOYMENT" == true && "$CPANEL_DEPLOY_READY" != true ]]; then
+            echo "::error::Prepare the live schema and private configuration before enabling CPANEL_DEPLOY_READY."
+            exit 1
+          fi
+
+          : "${CPANEL_SSH_KEY:?Set the CPANEL_SSH_KEY Actions secret}"
+          : "${CPANEL_KNOWN_HOSTS:?Set the CPANEL_KNOWN_HOSTS Actions secret}"
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          printf '%s\n' "$CPANEL_SSH_KEY" | tr -d '\r' > "$ssh_dir/key"
+          printf '%s\n' "$CPANEL_KNOWN_HOSTS" | tr -d '\r' > "$ssh_dir/known_hosts"
+          ssh-keygen -y -P '' -f "$ssh_dir/key" > /dev/null
+
+          remote='pakregistry@sg1-ts7.a2hosting.com'
+          destination='/home/pakregistry/rishtaywaali.com/public_html'
+          ssh_options=(-p 7822 -i "$ssh_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$ssh_dir/known_hosts")
+          ssh "${ssh_options[@]}" "$remote" 'destination=/home/pakregistry/rishtaywaali.com/public_html; test -d "$destination" && test -w "$destination" && test "$(realpath "$destination")" = "$destination"'
+
+          paths=(
+            .htaccess app assets
+            accept-wali.php admin-chat-review.php admin-moderation.php
+            admin-photo-review.php admin-reports.php admin.php chat.php
+            dashboard.php edit-profile.php index.php info.php
+            interest-action.php interests.php invite-wali.php login.php logout.php
+            messages.php profile-action.php profile-photo.php profile.php profiles.php
+            register.php request-phone-otp.php resend-verification.php shortlist.php
+            upload-profile-photo.php verify-email.php verify-phone.php
+            wali-dashboard.php wali-introductions.php wali-shortlist.php who-viewed-me.php
+          )
+          options=(-az --itemize-changes)
+          if [[ "$APPLY_DEPLOYMENT" != true ]]; then
+            options+=(--dry-run)
+          fi
+          rsync "${options[@]}" -e "ssh ${ssh_options[*]}" "${paths[@]}" "$remote:$destination/"
+
+      - name: Check the live homepage
+        if: env.APPLY_DEPLOYMENT == 'true'
+        run: curl --fail --silent --show-error --retry 3 --max-time 20 https://rishtaywaali.com/ -o /dev/null

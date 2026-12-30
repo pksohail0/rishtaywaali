@@ -1,0 +1,11 @@
+Options -Indexes
+
+<FilesMatch "(^\.|\.sql$|\.md$|\.txt$|\.ini$|\.log$)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^app/ - [F,L]
+  RewriteRule ^install/ - [F,L]
+</IfModule>

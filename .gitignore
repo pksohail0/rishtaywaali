@@ -1,0 +1,10 @@
+/install/
+/.cpanel.yml
+/secrets/
+.env
+.env.*
+*.key
+*.pem
+*.ppk
+*.pfx
+*.log
