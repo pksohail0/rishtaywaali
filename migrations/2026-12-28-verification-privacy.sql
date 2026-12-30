@@ -1,7 +1,7 @@
 -- Apply once after the profile-fields-photos and search-saved-searches migrations.
 ALTER TABLE users
   MODIFY role ENUM('member','partner','wali','admin') NOT NULL,
-  ADD COLUMN email_verified_at DATETIME NULL AFTER account_status,
+  ADD COLUMN IF NOT EXISTS email_verified_at DATETIME NULL AFTER account_status,
   ADD COLUMN email_verification_token_hash CHAR(64) NULL AFTER email_verified_at,
   ADD COLUMN email_verification_expires_at DATETIME NULL AFTER email_verification_token_hash,
   ADD COLUMN email_verification_sent_at DATETIME NULL AFTER email_verification_expires_at;

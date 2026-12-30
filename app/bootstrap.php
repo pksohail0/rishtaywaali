@@ -82,64 +82,27 @@ function public_base_url(): string
     if ($configured !== '' && filter_var($configured, FILTER_VALIDATE_URL) && strncmp($configured, 'https://', 8) === 0) {
         return rtrim($configured, '/');
     }
-    $host = (string)($_SERVER['HTTP_HOST'] ?? '');
-    if ($host === '' || !preg_match('/^[A-Za-z0-9.-]+(?::[0-9]{1,5})?$/', $host)) return '';
-    return 'https://' . $host;
+
+    return 'https://rishtaywaali.com';
 }
 
 function send_transactional_email(string $to, string $subject, string $text): bool
 {
     global $privateConfig;
-    $apiKey = trim((string)($privateConfig['resend_api_key'] ?? ''));
-    $from = trim((string)($privateConfig['email_from'] ?? ''));
-    if ($apiKey === '' || !filter_var($from, FILTER_VALIDATE_EMAIL) || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
+    $from = trim((string)($privateConfig['email_from'] ?? 'no-reply@rishtaywaali.com'));
+    if (!filter_var($from, FILTER_VALIDATE_EMAIL) || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
         return false;
     }
-    $payload = json_encode([
-        'from' => 'Amanah <' . $from . '>',
-        'to' => [$to],
-        'subject' => $subject,
-        'text' => $text,
-    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-    if (!is_string($payload)) return false;
 
-    if (function_exists('curl_init')) {
-        $curl = curl_init('https://api.resend.com/emails');
-        curl_setopt_array($curl, [
-            CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => $payload,
-            CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $apiKey, 'Content-Type: application/json'],
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_CONNECTTIMEOUT => 5,
-            CURLOPT_TIMEOUT => 12,
-        ]);
-        curl_exec($curl);
-        $status = (int)curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        $failed = curl_errno($curl) !== 0;
-        curl_close($curl);
-        if ($failed || $status < 200 || $status >= 300) {
-            error_log('Amanah Resend email request failed; HTTP status=' . $status);
-            return false;
-        }
-        return true;
-    }
-
-    $context = stream_context_create(['http' => [
-        'method' => 'POST',
-        'header' => "Authorization: Bearer " . $apiKey . "\r\nContent-Type: application/json\r\n",
-        'content' => $payload,
-        'timeout' => 12,
-        'ignore_errors' => true,
-    ]]);
-    $response = @file_get_contents('https://api.resend.com/emails', false, $context);
-    $status = 0;
-    foreach (($http_response_header ?? []) as $header) {
-        if (preg_match('/^HTTP\/\S+\s+(\d{3})\b/', $header, $match)) $status = (int)$match[1];
-    }
-    if ($response === false || $status < 200 || $status >= 300) {
-        error_log('Amanah Resend email request failed; HTTP status=' . $status);
+    $headers = [
+        'From' => 'Rishtaywaali <' . $from . '>',
+        'Content-Type' => 'text/plain; charset=UTF-8',
+    ];
+    if (!mail($to, $subject, $text, $headers)) {
+        error_log('Rishtaywaali: PHP mail did not accept a transactional email.');
         return false;
     }
+
     return true;
 }
 
@@ -150,8 +113,8 @@ function send_account_verification_email(PDO $pdo, int $userId, string $email): 
     $token = bin2hex(random_bytes(32));
     $update = $pdo->prepare('UPDATE users SET email_verification_token_hash=?, email_verification_expires_at=DATE_ADD(UTC_TIMESTAMP(), INTERVAL 30 MINUTE), email_verification_sent_at=UTC_TIMESTAMP() WHERE id=? AND email_verified_at IS NULL');
     $update->execute([hash('sha256', $token), $userId]);
-    $subject = 'Verify your Amanah email';
-    $body = "Use this link within 30 minutes to verify your Amanah email address:\n\n" . $baseUrl . '/verify-email.php?token=' . rawurlencode($token) . "\n\nIf you did not create this account, you can ignore this email.";
+    $subject = 'Verify your Rishtaywaali email';
+    $body = "Use this link within 30 minutes to verify your Rishtaywaali email address:\n\n" . $baseUrl . '/verify-email.php?token=' . rawurlencode($token) . "\n\nIf you did not create this account, you can ignore this email.";
     $sent = send_transactional_email($email, $subject, $body);
     if (!$sent) {
         $clear = $pdo->prepare('UPDATE users SET email_verification_token_hash=NULL, email_verification_expires_at=NULL WHERE id=? AND email_verified_at IS NULL');
