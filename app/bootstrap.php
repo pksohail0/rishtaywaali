@@ -330,7 +330,10 @@ function page_start(string $title, ?array $user = null): void
     $safeTitle = e($title);
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'
         . $safeTitle . ' — Amanah</title><link rel="stylesheet" href="assets/style.css"></head><body>';
-    echo '<header class="top"><a class="brand" href="index.php">amanah<span>.</span></a><nav>';
+    $version = e(trim(file_get_contents(__DIR__ . '/release-version.txt')));
+    echo '<header class="top"><div class="header-branding">'
+        . '<a class="brand brand-logo-link" href="index.php"><img class="brand-logo" src="assets/rishtaywaali-logo.png" alt="Rishtaywaali Muslim Matrimonials"></a>'
+        . '<span class="release-version">' . $version . '</span></div><nav>';
     if ($user) {
         echo '<a href="dashboard.php">Dashboard</a><a href="profiles.php">Profiles</a><a href="edit-profile.php">My profile</a>';
         if ($user['role'] === 'member') echo '<a href="interests.php">Interests</a><a href="messages.php">Chats</a>';
@@ -351,6 +354,5 @@ function page_end(): void
         . '<a href="info.php?page=terms">Terms</a><a href="info.php?page=privacy">Privacy</a>'
         . '<a href="info.php?page=refunds">Refunds</a><a href="info.php?page=contact">Contact</a>'
         . '<a href="info.php?page=help">Help / FAQ</a><a href="info.php?page=safety">Safety Center</a>'
-        . '<a href="info.php?page=guidelines">Community Guidelines</a></nav>'
-        . '<p><span class="release-version">' . e(trim(file_get_contents(__DIR__ . '/release-version.txt'))) . '</span></p></footer></body></html>';
+        . '<a href="info.php?page=guidelines">Community Guidelines</a></nav></footer></body></html>';
 }
