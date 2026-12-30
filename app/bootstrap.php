@@ -351,5 +351,6 @@ function page_end(): void
         . '<a href="info.php?page=terms">Terms</a><a href="info.php?page=privacy">Privacy</a>'
         . '<a href="info.php?page=refunds">Refunds</a><a href="info.php?page=contact">Contact</a>'
         . '<a href="info.php?page=help">Help / FAQ</a><a href="info.php?page=safety">Safety Center</a>'
-        . '<a href="info.php?page=guidelines">Community Guidelines</a></nav></footer></body></html>';
+        . '<a href="info.php?page=guidelines">Community Guidelines</a></nav>'
+        . '<p><span class="release-version">' . e(trim(file_get_contents(__DIR__ . '/release-version.txt'))) . '</span></p></footer></body></html>';
 }
