@@ -152,8 +152,8 @@ if ($sort === 'compatibility' && $matchConditions) {
     $compatibilityParams = $conditionParams;
     $compatibilitySql = 'ROUND((' . implode(' + ', $scoreParts) . ') * 100 / ' . count($matchConditions) . ', 0) AS compatibility_score';
 }
-$sql = 'SELECT mp.user_id, mp.display_name, mp.gender, mp.city, mp.country, mp.education, mp.profession, mp.verification_status, mp.created_at, u.last_active_at, '
-    . 'EXISTS(SELECT 1 FROM member_profile_photos ph WHERE ph.user_id=mp.user_id AND ph.review_status=\'approved\') AS has_photo, ' . $compatibilitySql
+$sql = 'SELECT mp.user_id, mp.display_name, mp.gender, mp.city, mp.country, mp.education, mp.profession, mp.verification_status, mp.photo_verification_status, mp.phone_verified_at, mp.created_at, u.last_active_at, u.email_verified_at, '
+    . 'EXISTS(SELECT 1 FROM member_profile_photos ph WHERE ph.user_id=mp.user_id AND ph.verification_selfie=0 AND ph.review_status=\'approved\') AS has_photo, ' . $compatibilitySql
     . ' FROM member_profiles mp JOIN users u ON u.id=mp.user_id WHERE u.account_status=\'active\' AND u.email_verified_at IS NOT NULL AND mp.moderation_status=\'approved\' AND mp.profile_status=\'active\'';
 if (phone_verification_enabled()) $sql .= ' AND mp.phone_verified_at IS NOT NULL';
 $viewerId=(int)$user['id'];
@@ -183,7 +183,7 @@ if ($matchConditions) {
     $whereParams = $matchParams;
 }
 if ($verifiedOnly) $sql .= " AND mp.verification_status='verified'";
-if ($photoOnly) $sql .= " AND mp.hide_photos=0 AND EXISTS(SELECT 1 FROM member_profile_photos ph2 WHERE ph2.user_id=mp.user_id AND ph2.review_status='approved')";
+if ($photoOnly) $sql .= " AND mp.hide_photos=0 AND EXISTS(SELECT 1 FROM member_profile_photos ph2 WHERE ph2.user_id=mp.user_id AND ph2.verification_selfie=0 AND ph2.review_status='approved')";
 if ($activeWithin !== '') $sql .= ' AND u.last_active_at >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL ' . (int)$activeWithin . ' DAY)';
 $sql .= $sort === 'last_active' ? ' ORDER BY u.last_active_at IS NULL, u.last_active_at DESC, mp.created_at DESC' : ($sort === 'compatibility' ? ' ORDER BY compatibility_score DESC, mp.created_at DESC' : ' ORDER BY mp.created_at DESC');
 $sql .= ' LIMIT 100';
@@ -221,8 +221,14 @@ page_start('Browse profiles', $user);
   <?php if (!$profiles): ?><p class="notice">No eligible profiles match these criteria.</p><?php endif; ?>
   <div class="cards">
     <?php foreach ($profiles as $item): ?><article class="card">
-      <p class="eyebrow">Member profile<?= $item['verification_status']==='verified'?' · Verified':'' ?></p>
+      <p class="eyebrow">Member profile</p>
       <h2><?= e($item['display_name']) ?></h2>
+      <div class="verification-badges" aria-label="Verification badges">
+        <?php if (!empty($item['email_verified_at'])): ?><span class="verification-badge">✓ Email verified</span><?php endif; ?>
+        <?php if (!empty($item['phone_verified_at'])): ?><span class="verification-badge">✓ Phone verified</span><?php endif; ?>
+        <?php if (($item['photo_verification_status'] ?? '')==='verified'): ?><span class="verification-badge">✓ Photo verified</span><?php endif; ?>
+        <?php if (($item['verification_status'] ?? '')==='verified'): ?><span class="verification-badge">✓ ID verified</span><?php endif; ?>
+      </div>
       <p><?= e(implode(' · ', array_filter([$item['gender'], $item['city'], $item['country']]))) ?></p>
       <p><?= e(implode(' · ', array_filter([$item['education'], $item['profession']]))) ?></p>
       <?php if ((int)$item['has_photo']): ?><p class="small">Approved photo available</p><?php endif; ?>

@@ -1,4 +1,5 @@
-/install/
+/install/*
+!/install/amanah-schema.sql
 /.cpanel.yml
 /secrets/
 .env

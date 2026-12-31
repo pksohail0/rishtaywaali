@@ -14,6 +14,15 @@ if ($user['role'] === 'partner') {
     $q->execute([(int)$user['id']]);
     $partner = $q->fetch() ?: null;
 }
+$memberCompletion = null;
+if ($user['role'] === 'member') {
+    $profileQuery = $pdo->prepare('SELECT * FROM member_profiles WHERE user_id=? LIMIT 1');
+    $profileQuery->execute([(int)$user['id']]);
+    $memberProfile = $profileQuery->fetch() ?: [];
+    $photoQuery = $pdo->prepare("SELECT COUNT(*) FROM member_profile_photos WHERE user_id=? AND verification_selfie=0 AND review_status IN ('pending','approved')");
+    $photoQuery->execute([(int)$user['id']]);
+    $memberCompletion = member_profile_completion($memberProfile, (int)$photoQuery->fetchColumn() > 0);
+}
 page_start('Dashboard', $user);
 ?>
 <section class="section">
@@ -41,7 +50,12 @@ page_start('Dashboard', $user);
     </article>
   </div>
   <?php if ($user['role'] === 'member'): ?>
-    <p><a class="button secondary" href="edit-profile.php">Complete / edit my profile</a></p>
+    <article class="card">
+      <h2>Profile completion: <?= $memberCompletion['percent'] ?>%</h2>
+      <p class="small muted"><?= $memberCompletion['filled'] ?> of <?= $memberCompletion['total'] ?> key areas complete</p>
+      <div class="meter" role="progressbar" aria-label="Profile completeness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= $memberCompletion['percent'] ?>"><span style="width:<?= $memberCompletion['percent'] ?>%"></span></div>
+      <p><a class="button secondary" href="edit-profile.php">Complete / edit my profile</a></p>
+    </article>
     <p><a class="button secondary" href="interests.php">Interest inbox</a> <a class="button secondary" href="shortlist.php">Shortlist</a> <a class="button secondary" href="who-viewed-me.php">Who viewed me</a> <a class="button secondary" href="messages.php">Conversations</a></p>
   <?php endif; ?>
   <?php if (can_browse_profiles($pdo, $user)): ?>

@@ -96,7 +96,7 @@ jobs:
             interest-action.php interests.php invite-wali.php login.php logout.php
             messages.php profile-action.php profile-photo.php profile.php profiles.php
             register.php request-phone-otp.php resend-verification.php reset-password.php shortlist.php
-            upload-profile-photo.php verify-email.php verify-phone.php
+            upload-profile-photo.php upload-verification-selfie.php verify-email.php verify-phone.php
             wali-dashboard.php wali-introductions.php wali-shortlist.php who-viewed-me.php
           )
           options=(-az --itemize-changes)

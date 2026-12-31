@@ -48,3 +48,4 @@
   .top .brand-logo { width: 120px; }
   .top nav { margin-left: auto; }
 }
+.verification-badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}.verification-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid #bad8bf;border-radius:999px;background:#eef8ef;color:#245e31;font-size:12px;font-weight:700;line-height:1.25}.profile-card .verification-badges{margin:8px 0 12px}

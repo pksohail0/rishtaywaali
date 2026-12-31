@@ -53,6 +53,33 @@ function e(?string $value): string
     return htmlspecialchars($value ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function member_profile_completion(array $profile, bool $hasProfilePhoto): array
+{
+    $sections = [
+        'photo' => $hasProfilePhoto,
+        'age' => trim((string)($profile['date_of_birth'] ?? '')) !== '',
+        'city' => trim((string)($profile['city'] ?? '')) !== '',
+        'country' => trim((string)($profile['country'] ?? '')) !== '',
+        'education' => trim((string)($profile['education'] ?? '')) !== '',
+        'profession' => trim((string)($profile['profession'] ?? '')) !== '',
+        'sect' => trim((string)($profile['sect_madhab'] ?? '')) !== '',
+        'practice' => trim((string)($profile['practice_level'] ?? '')) !== '',
+        'marital_status' => trim((string)($profile['marital_status'] ?? '')) !== '',
+        'family_background' => trim((string)($profile['family_background'] ?? '')) !== '',
+        'future_goals' => trim((string)($profile['future_goals'] ?? '')) !== '',
+        'partner_preferences' => trim((string)($profile['spouse_requirements'] ?? '')) !== ''
+            || trim((string)($profile['partner_expectations'] ?? '')) !== '',
+    ];
+    $filled = count(array_filter($sections));
+    $total = count($sections);
+
+    return [
+        'filled' => $filled,
+        'total' => $total,
+        'percent' => (int)round(($filled / $total) * 100),
+    ];
+}
+
 function csrf_token(): string
 {
     if (empty($_SESSION['csrf_token'])) {

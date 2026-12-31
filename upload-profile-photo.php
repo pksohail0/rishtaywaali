@@ -18,7 +18,7 @@ if (!$imageInfo || !in_array($imageInfo[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAG
     header('Location: edit-profile.php?photo_error=format');
     exit;
 }
-$count = $pdo->prepare("SELECT COUNT(*) FROM member_profile_photos WHERE user_id=? AND review_status IN ('pending','approved')");
+$count = $pdo->prepare("SELECT COUNT(*) FROM member_profile_photos WHERE user_id=? AND verification_selfie=0 AND review_status IN ('pending','approved')");
 $count->execute([(int)$user['id']]);
 if ((int)$count->fetchColumn() >= 5) {
     header('Location: edit-profile.php?photo_error=limit');
