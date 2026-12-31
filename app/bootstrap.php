@@ -308,7 +308,7 @@ function page_start(string $title, ?array $user = null, string $brand = 'Amanah'
     $version = e(trim(file_get_contents(__DIR__ . '/release-version.txt')));
     echo '<header class="top"><div class="header-branding">'
         . '<a class="brand brand-logo-link" href="index.php"><img class="brand-logo" src="assets/rishtaywaali-logo.png" alt="Rishtaywaali Muslim Matrimonials"></a>'
-        . '<span class="release-version">' . $version . '</span></div><nav><a href="/">Home</a>';
+        . '<span class="release-version">' . $version . '</span></div><nav>';
     if ($user) {
         echo '<a href="dashboard.php">Dashboard</a><a href="profiles.php">Profiles</a><a href="edit-profile.php">My profile</a>';
         if ($user['role'] === 'member') echo '<a href="interests.php">Interests</a><a href="messages.php">Chats</a>';
