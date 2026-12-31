@@ -111,7 +111,7 @@ homepage_start('Meet with intention', $user);
 <section class="home-hero">
   <div class="home-shell home-hero-grid">
     <div class="home-hero-copy">
-      <p class="eyebrow">A more thoughtful way to meet</p>
+      <p class="eyebrow">A better way to meet</p>
       <h1>Choose Your Perfect Life Partner</h1>
       <p class="lead">Thoughtful matchmaking for people and families seeking a lasting partnership.</p>
       <?php if (!$user || $user['role'] === 'member'): ?>
