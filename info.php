@@ -7,11 +7,11 @@ if (($_GET['page'] ?? '') === 'contact') {
 require __DIR__ . '/app/bootstrap.php';
 $user = current_user($pdo);
 $pages = [
-    'terms' => ['Terms of Use', 'These draft terms describe the current Amanah MVP. They must be reviewed and approved before public launch.', [
-        ['Using Amanah', 'Use accurate information, keep your sign-in credentials private, and use the service only for respectful, marriage-minded introductions. You are responsible for activity from your account.'],
-        ['Profiles and sharing', 'Members control whether an eligible profile is shared with approved partners. Do not copy, publish, contact, or use profile information outside the permissions shown in Amanah.'],
+    'terms' => ['Terms of Use', 'These draft terms describe the current Rishtaywali MVP. They must be reviewed and approved before public launch.', [
+        ['Using Rishtaywali', 'Use accurate information, keep your sign-in credentials private, and use the service only for respectful, marriage-minded introductions. You are responsible for activity from your account.'],
+        ['Profiles and sharing', 'Members control whether an eligible profile is shared with approved partners. Do not copy, publish, contact, or use profile information outside the permissions shown in Rishtaywali.'],
         ['Plans and payments', 'Prices and access are shown on the Plans page. Payments in this MVP are handled and confirmed manually; online payment processing and automatic renewals are not available.'],
-        ['Limits and account actions', 'Amanah may restrict an account that appears to misuse the service or put members at risk. Amanah cannot guarantee a match, a response, or the accuracy of information supplied by another user.'],
+        ['Limits and account actions', 'Rishtaywali may restrict an account that appears to misuse the service or put members at risk. Rishtaywali cannot guarantee a match, a response, or the accuracy of information supplied by another user.'],
         ['Before launch', 'These terms are a working draft, not legal advice. Final governing law, dispute handling, cancellation, and account-deletion terms need owner and legal review.']
     ]],
     'privacy' => ['Privacy Policy', 'This draft explains the information the current MVP is designed to handle. Final vendors, retention periods, rights requests, and contact channels must be confirmed before launch.', [
@@ -53,13 +53,14 @@ if (!isset($pages[$slug])) {
     $slug = 'help';
 }
 [$title, $intro, $sections] = $pages[$slug];
-page_start($title, $user);
+$brand = $slug === 'terms' ? 'Rishtaywali' : 'Amanah';
+page_start($title, $user, $brand);
 ?>
 <article class="form-card policy-card">
-  <p class="eyebrow">Amanah information</p><h1><?= e($title) ?></h1>
+  <p class="eyebrow"><?= e($brand) ?> information</p><h1><?= e($title) ?></h1>
   <p class="lead"><?= e($intro) ?></p>
   <?php foreach ($sections as [$heading, $body]): ?>
     <section><h2><?= e($heading) ?></h2><p><?= e($body) ?></p></section>
   <?php endforeach; ?>
 </article>
-<?php page_end(); ?>
+<?php page_end($brand); ?>

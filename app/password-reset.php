@@ -77,4 +77,4 @@ page_start('Reset Password');
   </form>
   <p><a href="<?= e($backPath) ?>"><?= e($backLabel) ?></a></p>
 </section>
-<?php page_end($brand); ?>
+<?php page_end(); ?>

@@ -300,11 +300,11 @@ function partner_level(PDO $pdo, array $user): int
         : 0;
 }
 
-function page_start(string $title, ?array $user = null): void
+function page_start(string $title, ?array $user = null, string $brand = 'Amanah'): void
 {
     $safeTitle = e($title);
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'
-        . $safeTitle . ' — Amanah</title><link rel="stylesheet" href="assets/style.css"></head><body>';
+        . $safeTitle . ' — ' . e($brand) . '</title><link rel="stylesheet" href="assets/style.css"></head><body>';
     $version = e(trim(file_get_contents(__DIR__ . '/release-version.txt')));
     echo '<header class="top"><div class="header-branding">'
         . '<a class="brand brand-logo-link" href="index.php"><img class="brand-logo" src="assets/rishtaywaali-logo.png" alt="Rishtaywaali Muslim Matrimonials"></a>'
@@ -323,9 +323,9 @@ function page_start(string $title, ?array $user = null): void
     echo '</nav></header><main class="container">';
 }
 
-function page_end(): void
+function page_end(string $brand = 'Amanah'): void
 {
-    echo '</main><footer class="footer"><div>Amanah &middot; Trust, respect, and meaningful introductions</div><nav class="footer-links" aria-label="Policies and support">'
+    echo '</main><footer class="footer"><div>' . e($brand) . ' &middot; Trust, respect, and meaningful introductions</div><nav class="footer-links" aria-label="Policies and support">'
         . '<a href="info.php?page=terms">Terms</a><a href="info.php?page=privacy">Privacy</a>'
         . '<a href="info.php?page=refunds">Refunds</a><a href="contact.php">Contact Us</a>'
         . '<a href="info.php?page=help">Help / FAQ</a><a href="info.php?page=safety">Safety Center</a>'
