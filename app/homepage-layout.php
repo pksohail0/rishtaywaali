@@ -33,11 +33,13 @@ function homepage_end(string $brand = HOMEPAGE_BRAND): void
         echo '</main><footer class="site-footer"><div class="home-shell footer-grid">'
             . '<div class="footer-about"><a class="brand brand-logo-link footer-logo-link" href="/index.php"><img class="brand-logo" src="/assets/rishtaywaali-logo.png" alt="' . e($brand . ' Muslim Matrimonials') . '"></a>'
             . '<p>Thoughtful introductions for people looking to build a life together.</p></div>'
-            . '<div><h2>Explore</h2><a href="/index.php#available-profiles">Available profiles</a><a href="/index.php#plans">Membership plans</a><a href="/contact.php">Contact Us</a></div>'
-            . '<div><h2>Your account</h2><a href="/register.php">Create an account</a><a href="/login.php">Log in</a><a href="/admin.php">Administration</a></div>'
-            . '</div><div class="home-shell footer-bottom">© ' . date('Y') . ' ' . e($brand) . ' · Trust, respect, and meaningful introductions</div></footer>';
+            . '<div><h2>Explore</h2><a href="/index.php#available-profiles">Available profiles</a><a href="/index.php#plans">Membership plans</a></div>'
+            . '<div><h2>Your account</h2><a href="/register.php">Create an account</a><a href="/login.php">Log in</a></div>'
+            . '</div><div class="home-shell footer-bottom">© ' . date('Y') . ' ' . e($brand) . ' · Trust, respect, and meaningful introductions</div>'
+            . '<div class="site-footer-linkbar"><nav class="footer-links" aria-label="Policies and support">' . site_footer_links() . '</nav></div></footer>';
     } else {
-        echo '</main><footer class="footer">' . e($brand) . ' · Trust, respect, and meaningful introductions</footer>';
+        echo '</main><footer class="footer"><div>' . e($brand) . ' · Trust, respect, and meaningful introductions</div>'
+            . '<nav class="footer-links" aria-label="Policies and support">' . site_footer_links() . '</nav></footer>';
     }
     echo '</body></html>';
 }

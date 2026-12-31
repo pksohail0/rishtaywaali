@@ -326,8 +326,26 @@ function page_start(string $title, ?array $user = null, string $brand = 'Amanah'
 function page_end(string $brand = 'Amanah'): void
 {
     echo '</main><footer class="footer"><div>' . e($brand) . ' &middot; Trust, respect, and meaningful introductions</div><nav class="footer-links" aria-label="Policies and support">'
-        . '<a href="info.php?page=terms">Terms</a><a href="info.php?page=privacy">Privacy</a>'
-        . '<a href="info.php?page=refunds">Refunds</a><a href="contact.php">Contact Us</a>'
-        . '<a href="info.php?page=help">Help / FAQ</a><a href="info.php?page=safety">Safety Center</a>'
-        . '<a href="info.php?page=guidelines">Community Guidelines</a><a href="admin.php">Administration</a></nav></footer></body></html>';
+        . site_footer_links() . '</nav></footer></body></html>';
+}
+
+function site_footer_links(): string
+{
+    $links = [
+        'Terms' => '/info.php?page=terms',
+        'Privacy' => '/info.php?page=privacy',
+        'Refunds' => '/info.php?page=refunds',
+        'Contact Us' => '/contact.php',
+        'Help / FAQ' => '/info.php?page=help',
+        'Safety Center' => '/info.php?page=safety',
+        'Community Guidelines' => '/info.php?page=guidelines',
+        'Administration' => '/admin.php',
+    ];
+
+    $items = '';
+    foreach ($links as $label => $href) {
+        $items .= '<a href="' . e($href) . '">' . e($label) . '</a>';
+    }
+
+    return $items;
 }
