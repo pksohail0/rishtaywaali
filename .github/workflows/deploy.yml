@@ -108,5 +108,14 @@ jobs:
       - name: Check the live homepage
         if: env.APPLY_DEPLOYMENT == 'true'
         run: |
-          response=$(curl --fail --silent --show-error --retry 3 --max-time 20 "https://rishtaywaali.com/?release=$RELEASE_VERSION")
-          grep -Fq "<span class=\"release-version\">$RELEASE_VERSION</span>" <<< "$response"
+          expected="<span class=\"release-version\">$RELEASE_VERSION</span>"
+          for attempt in {1..8}; do
+            url="https://rishtaywaali.com/?release=$RELEASE_VERSION&check=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$attempt"
+            if response=$(curl --fail --silent --show-error --max-time 10 "$url") &&
+              grep -Fq "$expected" <<< "$response"; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::The homepage did not serve $RELEASE_VERSION after deployment."
+          exit 1

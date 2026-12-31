@@ -11,7 +11,7 @@ function homepage_start(string $title, ?array $user = null, string $brand = HOME
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'
         . $safeTitle . ' — ' . e($brand) . '</title><link rel="stylesheet" href="/assets/homepage-original.css?v=' . (int)filemtime(__DIR__ . '/../assets/homepage-original.css') . '"></head><body' . $bodyClass . '>';
     echo '<header class="top"><div class="homepage-header-brand"><a class="brand brand-logo-link" href="/index.php"><img class="brand-logo" src="/assets/rishtaywaali-logo.png" alt="' . e($brand . ' Muslim Matrimonials') . '"></a>'
-        . '<span class="release-version">' . e(trim(file_get_contents(__DIR__ . '/release-version.txt'))) . '</span></div><nav>';
+        . '<span class="release-version">' . e(trim(file_get_contents(__DIR__ . '/release-version.txt'))) . '</span></div><nav><a href="/">Home</a>';
     if ($user) {
         echo '<a href="dashboard.php">Dashboard</a><a href="profiles.php">Profiles</a>';
         if ($user['role'] === 'admin') {
