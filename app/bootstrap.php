@@ -316,9 +316,9 @@ function page_start(string $title, ?array $user = null): void
         if ($user['role'] === 'admin') {
             echo '<a href="admin.php">Admin</a>';
         }
-        echo '<a href="logout.php">Log out</a>';
+        echo '<a href="contact.php">Contact Us</a><a href="logout.php">Log out</a>';
     } else {
-        echo '<a href="index.php#plans">Plans</a><a href="login.php">Log in</a><a class="nav-join" href="register.php">Join</a>';
+        echo '<a href="index.php#plans">Plans</a><a href="contact.php">Contact Us</a><a href="login.php">Log in</a><a class="nav-join" href="register.php">Join</a>';
     }
     echo '</nav></header><main class="container">';
 }

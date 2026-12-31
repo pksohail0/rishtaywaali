@@ -19,9 +19,9 @@ function homepage_start(string $title, ?array $user = null, string $brand = HOME
         } else {
             echo '<a href="edit-profile.php">My profile</a>';
         }
-        echo '<a href="logout.php">Log out</a>';
+        echo '<a href="contact.php">Contact Us</a><a href="logout.php">Log out</a>';
     } else {
-        echo '<a href="index.php#plans">Plans</a><a href="login.php">Log in</a><a class="nav-join" href="register.php">Join</a>';
+        echo '<a href="index.php#plans">Plans</a><a href="contact.php">Contact Us</a><a href="login.php">Log in</a><a class="nav-join" href="register.php">Join</a>';
     }
     echo '</nav></header><main class="' . $mainClass . '">';
 }

@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+[ "$(git branch --show-current)" = main ] || exit 0
+message_file=$1
+subject=$(head -n 1 "$message_file")
+
+# Preserve explicit version prefixes, including when amending a commit.
+if printf '%s\n' "$subject" | grep -Eq '^v0\.1\.[0-9]+ '; then
+    exit 0
+fi
+
+version=$(sh .github/release-version.sh next)
+temporary=$(mktemp "$message_file.XXXXXX")
+trap 'rm -f -- "$temporary"' EXIT
+{
+    printf '%s ' "$version"
+    cat -- "$message_file"
+} > "$temporary"
+mv -- "$temporary" "$message_file"
