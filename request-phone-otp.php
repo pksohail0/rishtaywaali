@@ -37,9 +37,9 @@ if (!preg_match('/^\+[1-9][0-9]{7,14}$/', (string)$profile['phone'])) {
 $otp = (string)random_int(100000, 999999);
 $sent = false;
 try {
-    $sent = (bool)$sender((string)$profile['phone'], 'Your Amanah verification code is ' . $otp . '. It expires in 10 minutes.');
+    $sent = (bool)$sender((string)$profile['phone'], 'Your Rishtaywaali verification code is ' . $otp . '. It expires in 10 minutes.');
 } catch (Throwable $exception) {
-    error_log('Amanah SMS delivery failed.');
+    error_log('Rishtaywaali SMS delivery failed.');
 }
 if (!$sent) {
     header('Location: edit-profile.php?phone_error=delivery');

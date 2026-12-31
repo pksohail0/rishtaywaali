@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             $notice = $exception instanceof RuntimeException ? $exception->getMessage() : 'The activation could not be completed.';
             if (!$exception instanceof RuntimeException) {
-                error_log('Amanah admin activation error: ' . $exception->getMessage());
+                error_log('Rishtaywaali admin activation error: ' . $exception->getMessage());
             }
         }
     }
@@ -86,7 +86,7 @@ page_start('Admin', $user);
   <div class="notice">Confirm that payment was received before activating an account. Activation lasts one month from now.</div>
   <?php if ($notice !== ''): ?><div class="success"><?= e($notice) ?></div><?php endif; ?>
   <h2>Member profile verification</h2>
-  <div class="notice">Mark a profile verified only after completing Amanah’s identity-check procedure. The current MVP does not collect verification documents or perform identity checks itself.</div>
+  <div class="notice">Mark a profile verified only after completing Rishtaywaali’s identity-check procedure. The current MVP does not collect verification documents or perform identity checks itself.</div>
   <div class="cards">
     <?php foreach ($unverifiedMembers as $member): ?><article class="card"><h3><?= e($member['display_name']) ?></h3><p><?= e($member['email']) ?> · <?= e($member['verification_status']) ?></p>
       <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="set_verification"><input type="hidden" name="member_id" value="<?= (int)$member['user_id'] ?>">

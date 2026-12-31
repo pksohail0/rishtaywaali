@@ -37,7 +37,7 @@ page_start('Dashboard', $user);
         <p>Status: <?= e(ucwords(str_replace('_', ' ', $sub['status']))) ?></p>
         <?php if ($sub['ends_at']): ?><p>Valid until <?= e((string)$sub['ends_at']) ?> UTC</p><?php endif; ?>
       <?php else: ?><p>No plan request found.</p><?php endif; ?>
-      <p class="small muted">Online checkout is not connected. Amanah staff must confirm payment and activate the plan.</p>
+      <p class="small muted">Online checkout is not connected. Rishtaywaali staff must confirm payment and activate the plan.</p>
     </article>
   </div>
   <?php if ($user['role'] === 'member'): ?>

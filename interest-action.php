@@ -31,7 +31,7 @@ if (in_array($action, ['accept','decline'], true)) {
     } catch (Throwable $exception) {
         if ($pdo->inTransaction()) $pdo->rollBack();
         $message=$exception instanceof RuntimeException ? $exception->getMessage() : 'The interest could not be updated.';
-        if (!$exception instanceof RuntimeException) error_log('Amanah interest action failed: '.$exception->getMessage());
+        if (!$exception instanceof RuntimeException) error_log('Rishtaywaali interest action failed: '.$exception->getMessage());
         header('Location: interests.php?tab=received&error='.rawurlencode($message)); exit;
     }
 }

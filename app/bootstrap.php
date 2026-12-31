@@ -17,7 +17,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 $privateConfigPath = dirname(__DIR__, 2) . '/amanah-private/database.php';
 if (!is_file($privateConfigPath)) {
     http_response_code(503);
-    exit('Amanah is not configured. Place database.php in the private amanah-private folder beside public_html.');
+    exit('Rishtaywaali is not configured. Place database.php in the private amanah-private folder beside public_html.');
 }
 
 $privateConfig = require $privateConfigPath;
@@ -28,7 +28,7 @@ $dbUser = base64_decode((string)($dbConfig['user_b64'] ?? ''), true);
 $dbPass = base64_decode((string)($dbConfig['pass_b64'] ?? ''), true);
 if (!$dbHost || !$dbName || !$dbUser || $dbPass === false) {
     http_response_code(503);
-    exit('Amanah database configuration is incomplete.');
+    exit('Rishtaywaali database configuration is incomplete.');
 }
 
 try {
@@ -43,9 +43,9 @@ try {
         ]
     );
 } catch (PDOException $exception) {
-    error_log('Amanah database connection failed: ' . $exception->getMessage());
+    error_log('Rishtaywaali database connection failed: ' . $exception->getMessage());
     http_response_code(503);
-    exit('Amanah could not connect to its database. Check the private database configuration.');
+    exit('Rishtaywaali could not connect to its database. Check the private database configuration.');
 }
 
 function e(?string $value): string
@@ -300,7 +300,7 @@ function partner_level(PDO $pdo, array $user): int
         : 0;
 }
 
-function page_start(string $title, ?array $user = null, string $brand = 'Amanah'): void
+function page_start(string $title, ?array $user = null, string $brand = 'Rishtaywaali'): void
 {
     $safeTitle = e($title);
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'
@@ -323,7 +323,7 @@ function page_start(string $title, ?array $user = null, string $brand = 'Amanah'
     echo '</nav></header><main class="container">';
 }
 
-function page_end(string $brand = 'Amanah'): void
+function page_end(string $brand = 'Rishtaywaali'): void
 {
     echo '</main><footer class="footer"><div>' . e($brand) . ' &middot; Trust, respect, and meaningful introductions</div><nav class="footer-links" aria-label="Policies and support">'
         . site_footer_links() . '</nav></footer></body></html>';

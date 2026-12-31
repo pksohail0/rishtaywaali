@@ -56,7 +56,7 @@ try {
     $insert->execute([(int)$user['id'], $storageKey]);
 } catch (Throwable $exception) {
     @unlink($targetPath);
-    error_log('Amanah profile photo metadata insert failed: ' . $exception->getMessage());
+    error_log('Rishtaywaali profile photo metadata insert failed: ' . $exception->getMessage());
     http_response_code(503);
     exit('The photo could not be queued for review.');
 }

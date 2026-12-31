@@ -26,7 +26,7 @@ page_start('Profile', $user);
 ?>
 <section class="form-card">
 <?php if (isset($_GET['reported'])): ?><p class="success">Your report was sent to the moderation queue.</p><?php endif; ?>
-<p class="eyebrow">Amanah profile<?= ($profile['verification_status']??'')==='verified'?' · ID verified':'' ?><?= ($profile['photo_verification_status']??'')==='verified'?' · Photo verified':'' ?></p><h1><?= e($profile['display_name']) ?></h1>
+<p class="eyebrow">Rishtaywaali profile<?= ($profile['verification_status']??'')==='verified'?' · ID verified':'' ?><?= ($profile['photo_verification_status']??'')==='verified'?' · Photo verified':'' ?></p><h1><?= e($profile['display_name']) ?></h1>
 <?php if ($isOwner && ($profile['moderation_status']??'')!=='approved'): ?><p class="notice">Your profile is <?= e((string)$profile['moderation_status']) ?> and is not visible to others until approved.</p><?php endif; ?>
 <div class="profile-details">
 <?php foreach (['gender'=>'Gender','height_cm'=>'Height (cm)','marital_status'=>'Marital status','children_status'=>'Children','sect_madhab'=>'Sect / madhab','practice_level'=>'Prayer / practice level','languages'=>'Languages','nationality'=>'Nationality','residence_country'=>'Country of residence','city'=>'City','country'=>'Country','education'=>'Education','profession'=>'Profession','income_range'=>'Income range','marriage_timeline'=>'Marriage timeline','relocation_willingness'=>'Relocation willingness'] as $field=>$label): ?><?php if (!empty($profile[$field])): ?><p><strong><?= e($label) ?>:</strong> <?= e((string)$profile[$field]) ?></p><?php endif; ?><?php endforeach; ?>

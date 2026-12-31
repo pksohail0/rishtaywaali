@@ -5,7 +5,7 @@ $message = 'This verification link is invalid or has expired. Request a new one 
 if (preg_match('/^[a-f0-9]{64}$/', $token)) {
     $verify = $pdo->prepare('UPDATE users SET email_verified_at=UTC_TIMESTAMP(), email_verification_token_hash=NULL, email_verification_expires_at=NULL WHERE email_verification_token_hash=? AND email_verification_expires_at>UTC_TIMESTAMP() AND email_verified_at IS NULL');
     $verify->execute([hash('sha256', $token)]);
-    if ($verify->rowCount() === 1) $message = 'Email verified. You can continue to your Amanah dashboard.';
+    if ($verify->rowCount() === 1) $message = 'Email verified. You can continue to your Rishtaywaali dashboard.';
 }
 $user = current_user($pdo);
 page_start('Email verification', $user);

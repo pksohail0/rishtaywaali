@@ -7,37 +7,42 @@ if (($_GET['page'] ?? '') === 'contact') {
 require __DIR__ . '/app/bootstrap.php';
 $user = current_user($pdo);
 $pages = [
-    'terms' => ['Terms of Use', 'These draft terms describe the current Rishtaywali MVP. They must be reviewed and approved before public launch.', [
-        ['Using Rishtaywali', 'Use accurate information, keep your sign-in credentials private, and use the service only for respectful, marriage-minded introductions. You are responsible for activity from your account.'],
-        ['Profiles and sharing', 'Members control whether an eligible profile is shared with approved partners. Do not copy, publish, contact, or use profile information outside the permissions shown in Rishtaywali.'],
+    'terms' => ['Terms of Use', 'These draft terms describe the current Rishtaywaali MVP. They must be reviewed and approved before public launch.', [
+        ['Using Rishtaywaali', 'Use accurate information, keep your sign-in credentials private, and use the service only for respectful, marriage-minded introductions. You are responsible for activity from your account.'],
+        ['Profiles and sharing', 'Members control whether an eligible profile is shared with approved partners. Do not copy, publish, contact, or use profile information outside the permissions shown in Rishtaywaali.'],
         ['Plans and payments', 'Prices and access are shown on the Plans page. Payments in this MVP are handled and confirmed manually; online payment processing and automatic renewals are not available.'],
-        ['Limits and account actions', 'Rishtaywali may restrict an account that appears to misuse the service or put members at risk. Rishtaywali cannot guarantee a match, a response, or the accuracy of information supplied by another user.'],
+        ['Limits and account actions', 'Rishtaywaali may restrict an account that appears to misuse the service or put members at risk. Rishtaywaali cannot guarantee a match, a response, or the accuracy of information supplied by another user.'],
         ['Before launch', 'These terms are a working draft, not legal advice. Final governing law, dispute handling, cancellation, and account-deletion terms need owner and legal review.']
     ]],
-    'privacy' => ['Privacy Policy', 'This draft explains the information the current MVP is designed to handle. Final vendors, retention periods, rights requests, and contact channels must be confirmed before launch.', [
-        ['Information', 'Amanah may store account email and password hash, member profile fields you submit, partner account details, subscription and manual payment records, sharing choices, and limited security or profile-access logs. Do not put contact details in profile descriptions.'],
-        ['How it is used', 'Information is used to operate accounts, display eligible profiles according to plan and sharing settings, administer subscriptions, protect the service, and investigate misuse.'],
-        ['Sharing and access', 'Approved partners may see profile fields (including age, background, work, and an optional income range) and approved photos according to their active plan and the member’s sharing choice. Level 2 does not show the separate phone field; Level 3 may. Administrators may access information needed to operate the service. Hosting and infrastructure providers may process data for Amanah; the final provider list is not yet published.'],
-        ['Security and retention', 'The MVP uses access checks and password hashing, but no system can promise perfect security. Retention, deletion, backup handling, and a member data-request process still need to be finalized.'],
-        ['Contact and status', 'The application does not yet provide a verified privacy-request contact channel. This draft must be completed and reviewed before real member data is collected.']
+    'privacy' => ['Privacy Policy', 'This Privacy Policy explains how Rishtaywaali collects, uses, shares, and protects information when you use the service.', [
+        ['Information we collect', 'We collect account details such as your email address, password hash, and any phone number you provide; profile details and photos you submit; partner account information; subscription and payment records; profile visibility and sharing choices; messages, reports, and blocks; and limited account, access, and security records. Keep private contact details out of profile text and images.'],
+        ['How information is used', 'We use information to create and secure accounts, verify email addresses, operate profiles and search, apply your sharing choices and plan permissions, support introductions and accepted conversations, administer subscriptions and payments, respond to support requests, review reports, and protect the service.'],
+        ['Sharing and access', 'Member profiles are not public. Approved partners can view only profiles members have enabled for partner sharing and the fields allowed by the partner plan. A wali can view or participate only where a member has granted that access. Authorized administrators may access information to provide support, moderate the service, and protect users. Hosting and communications providers process information as needed to provide those services. Rishtaywaali does not sell member profile information.'],
+        ['Storage and security', 'Passwords are stored as hashes, access is limited by account permissions, and profile photos are kept in access-controlled storage. We use safeguards to protect information, but no online service can guarantee absolute security.'],
+        ['Retention', 'We keep account, profile, message, payment, and safety records while needed to operate the service, protect users, resolve disputes, and meet applicable obligations. When an account or profile is removed, copies may remain in backups until those backups are replaced or expire.'],
+        ['Your choices and requests', 'You can change profile visibility and sharing settings in your account. To ask about your information or request a correction or account removal, use the Contact Us page. We review requests and may retain records needed for safety, payment, dispute, or legal purposes.'],
+        ['Age requirement', 'Rishtaywaali is for adults aged 18 and over. We do not knowingly allow anyone under 18 to create or use a member account.'],
+        ['Contact', 'For a privacy question or request, use the Contact Us form linked from this page and the site footer.']
     ]],
     'refunds' => ['Refund Policy', 'This is a draft for the current manual-payment MVP. Publish a final policy before accepting member or partner payments.', [
         ['Current payment flow', 'Online payment processing, automatic renewals, and in-app refunds are not implemented. An administrator manually confirms a payment and activates a subscription.'],
-        ['Requests', 'If a payment was duplicated, applied to the wrong account, or recorded incorrectly, request a review through Amanah’s published contact channel. A contact channel has not yet been configured in this MVP.'],
+        ['Requests', 'If a payment was duplicated, applied to the wrong account, or recorded incorrectly, request a review through Rishtaywaali’s published contact channel. A contact channel has not yet been configured in this MVP.'],
         ['Decision and timing', 'Eligibility, partial-month treatment, processing time, and the method for issuing an approved refund must be disclosed in the final policy. No refund outcome or processing time is promised by this draft.']
     ]],
-    'help' => ['Help and FAQ', 'Quick answers about what the current Amanah MVP supports.', [
+    'help' => ['Help and FAQ', 'Quick answers about what the current Rishtaywaali MVP supports.', [
         ['Can I browse public profiles?', 'No. Public pages do not display member profiles. Eligible profile browsing requires an account with the appropriate approved, active partner plan and a member’s sharing enabled.'],
         ['How do payments work?', 'Payment processing is not connected. Administrators manually confirm payments and activate subscriptions for one month.'],
         ['Can members change profile sharing?', 'Yes. Members can turn partner sharing off or hide their profile in profile settings.'],
         ['Can partners message members?', 'No. Direct messaging is not included in this MVP.'],
         ['How do I get support?', 'Use the Contact Us form linked in the footer.']
     ]],
-    'safety' => ['Safety Center', 'Amanah is intended for respectful introductions. Use these precautions while the service’s reporting and verification features are still being developed.', [
-        ['Protect personal information', 'Keep your home address, financial details, identity documents, passwords, and private contact details out of profile text and images. Arrange early conversations through trusted channels.'],
-        ['Take time to verify', 'A profile or account is not proof of identity, intentions, or background. Verify important details independently and involve trusted family or friends when appropriate.'],
+    'safety' => ['Safety Center', 'Rishtaywaali supports respectful, marriage-minded introductions. These steps can help protect your privacy and wellbeing.', [
+        ['Protect personal information', 'Keep your home address, financial details, identity documents, passwords, phone number, email address, and social handles out of profile text and images. Share personal details only when you choose and trust the recipient.'],
+        ['Verify independently', 'A profile, account, or verification badge is not a guarantee of identity, intentions, or background. Confirm important details independently and involve trusted family or friends when appropriate.'],
+        ['Use reporting and blocking', 'Use the report or block controls on profiles and in chat if someone behaves inappropriately or makes you feel unsafe. Reports are sent for administrator review. Blocking limits further interaction through the service.'],
+        ['Chat and wali support', 'In-app chat is available after both members accept an interest. You may invite a wali and set the access you want to grant. Keep conversations within the permissions you and the other member have chosen.'],
         ['Meet carefully', 'For an in-person meeting, choose a public place, tell someone you trust, and arrange your own transport. Do not send money to someone you have not independently verified.'],
-        ['Get help', 'The MVP does not yet include in-app reporting or blocking. Amanah must publish a monitored reporting contact before launch. For immediate danger, contact local emergency services.']
+        ['Get help', 'For account or safety concerns, report the profile or message and use the Contact Us page. If you face immediate danger, contact local emergency services.']
     ]],
     'guidelines' => ['Community Guidelines', 'Every member, partner, and administrator is expected to protect the dignity and privacy of people using Rishtaywaali.', [
         ['Be honest and respectful', 'Use truthful profile information and communicate courteously. Do not harass, threaten, discriminate against, impersonate, or pressure anyone.'],
@@ -53,7 +58,7 @@ if (!isset($pages[$slug])) {
     $slug = 'help';
 }
 [$title, $intro, $sections] = $pages[$slug];
- $brand = in_array($slug, ['terms', 'guidelines'], true) ? 'Rishtaywaali' : 'Amanah';
+ $brand = 'Rishtaywaali';
 page_start($title, $user, $brand);
 ?>
 <article class="form-card policy-card">

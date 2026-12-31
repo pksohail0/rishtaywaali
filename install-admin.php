@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 page_start('Initial administrator setup');
 ?>
 <section class="form-card narrow">
-  <p class="eyebrow">One-time setup</p><h1>Create Amanah administrator</h1>
+  <p class="eyebrow">One-time setup</p><h1>Create Rishtaywaali administrator</h1>
   <p class="notice">This page locks itself after the first administrator is created. Delete install-admin.php from public_html immediately afterward.</p>
   <?php if ($message !== ''): ?><div class="alert"><?= e($message) ?></div><?php endif; ?>
   <form method="post">

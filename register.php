@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = $exception->getCode() === '23000'
                 ? 'An account already uses that email address.'
                 : 'Registration could not be completed. Please try again.';
-            error_log('Amanah registration error: ' . $exception->getMessage());
+            error_log('Rishtaywaali registration error: ' . $exception->getMessage());
         }
     }
 }
@@ -71,8 +71,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 page_start('Create an account');
 ?>
 <section class="form-card narrow">
-  <p class="eyebrow">Create your account</p><h1>Join Amanah</h1>
-  <p class="muted">Monthly fee: Rs. <?= number_format((float)($planMap[$selectedPlan]['monthly_price_pkr'] ?? 0)) ?>. Payment activation is currently handled by Amanah staff.</p>
+  <p class="eyebrow">Create your account</p><h1>Join Rishtaywaali</h1>
+  <p class="muted">Monthly fee: Rs. <?= number_format((float)($planMap[$selectedPlan]['monthly_price_pkr'] ?? 0)) ?>. Payment activation is currently handled by Rishtaywaali staff.</p>
   <?php if ($error !== ''): ?><div class="alert"><?= e($error) ?></div><?php endif; ?>
   <form method="post" autocomplete="on">
     <?= csrf_field() ?>
@@ -88,7 +88,7 @@ page_start('Create an account');
     </div>
     <div id="partner-fields" <?= $selectedPlan !== 'member' ? '' : 'hidden' ?>>
       <label>Service / business name<input name="business_name" maxlength="180" value="<?= e((string)($_POST['business_name'] ?? '')) ?>"></label>
-      <p class="small muted">Partner accounts require Amanah approval before profile access.</p>
+      <p class="small muted">Partner accounts require Rishtaywaali approval before profile access.</p>
     </div>
     <label>Email<input type="email" name="email" autocomplete="email" required value="<?= e((string)($_POST['email'] ?? '')) ?>"></label>
     <label>Password <span class="small muted">(12 characters minimum)</span><input type="password" name="password" autocomplete="new-password" minlength="12" required></label>

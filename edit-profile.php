@@ -132,7 +132,7 @@ page_start('My profile', $user);
     <label>Profile state<select name="profile_status"><?php foreach (['draft'=>'Draft','active'=>'Active','hidden'=>'Hidden'] as $key=>$label): ?><option value="<?= e($key) ?>" <?= ($profile['profile_status'] ?? 'draft') === $key ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?></select></label>
     <h2>Who can view my approved profile?</h2>
     <p><a class="button secondary" href="invite-wali.php">Manage wali invitations</a></p>
-    <label class="check"><input type="checkbox" name="visible_to_members" value="1" <?= !empty($profile['visible_to_members'])?'checked':'' ?>> Members with an active Amanah membership</label>
+    <label class="check"><input type="checkbox" name="visible_to_members" value="1" <?= !empty($profile['visible_to_members'])?'checked':'' ?>> Members with an active Rishtaywaali membership</label>
     <label class="check"><input type="checkbox" name="visible_to_partners" value="1" <?= !empty($profile['visible_to_partners'])?'checked':'' ?>> Approved partners with an eligible active plan (Level 2 and 3)</label>
     <label class="check"><input type="checkbox" name="visible_to_wali" value="1" <?= !empty($profile['visible_to_wali'])?'checked':'' ?>> Walis I have invited and who accepted</label>
     <p class="small muted">Level 2 partners do not see your phone number. Level 3 may see it<?= phone_verification_enabled() ? ' after phone verification' : '' ?>. Audience changes are reviewed before they take effect.</p>
