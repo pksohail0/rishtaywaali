@@ -39,12 +39,12 @@ $pages = [
         ['Meet carefully', 'For an in-person meeting, choose a public place, tell someone you trust, and arrange your own transport. Do not send money to someone you have not independently verified.'],
         ['Get help', 'The MVP does not yet include in-app reporting or blocking. Amanah must publish a monitored reporting contact before launch. For immediate danger, contact local emergency services.']
     ]],
-    'guidelines' => ['Community Guidelines', 'Every member, partner, and administrator is expected to protect the dignity and privacy of people using Amanah.', [
+    'guidelines' => ['Community Guidelines', 'Every member, partner, and administrator is expected to protect the dignity and privacy of people using Rishtaywaali.', [
         ['Be honest and respectful', 'Use truthful profile information and communicate courteously. Do not harass, threaten, discriminate against, impersonate, or pressure anyone.'],
-        ['Respect consent and privacy', 'Use profile information only for the purpose and access level granted. Do not screenshot, copy, scrape, publish, or share a profile outside Amanah. Do not attempt to identify or contact a member using hidden information.'],
-        ['Keep contact details out of profile content', 'Do not add phone numbers, email addresses, social handles, messaging IDs, or contact links to profile text or images. Use only contact details intentionally provided through an approved Amanah feature.'],
-        ['Partner responsibilities', 'Partners must follow member sharing choices and plan limits, keep client information confidential, and not misrepresent their relationship with Amanah.'],
-        ['Enforcement', 'Amanah may restrict access after suspected misuse. A monitored report/block process is not yet implemented; it must be in place before public launch.']
+        ['Respect consent and privacy', 'Use profile information only for the purpose and access level granted. Do not screenshot, copy, scrape, publish, or share a profile outside Rishtaywaali. Do not attempt to identify or contact a member using hidden information.'],
+        ['Keep contact details out of profile content', 'Do not add phone numbers, email addresses, social handles, messaging IDs, or contact links to profile text or images. Use only contact details intentionally provided through an approved Rishtaywaali feature.'],
+        ['Partner responsibilities', 'Partners must follow member sharing choices and plan limits, keep client information confidential, and not misrepresent their relationship with Rishtaywaali.'],
+        ['Enforcement', 'Rishtaywaali may restrict access after suspected misuse. A monitored report/block process is not yet implemented; it must be in place before public launch.']
     ]],
 ];
 $slug = (string)($_GET['page'] ?? 'help');
@@ -53,7 +53,7 @@ if (!isset($pages[$slug])) {
     $slug = 'help';
 }
 [$title, $intro, $sections] = $pages[$slug];
-$brand = $slug === 'terms' ? 'Rishtaywali' : 'Amanah';
+ $brand = in_array($slug, ['terms', 'guidelines'], true) ? 'Rishtaywaali' : 'Amanah';
 page_start($title, $user, $brand);
 ?>
 <article class="form-card policy-card">
