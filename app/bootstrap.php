@@ -86,7 +86,7 @@ function public_base_url(): string
     return 'https://rishtaywaali.com';
 }
 
-function send_transactional_email(string $to, string $subject, string $text): bool
+function send_transactional_email(string $to, string $subject, string $text, ?string $replyTo = null): bool
 {
     global $privateConfig;
     $from = trim((string)($privateConfig['email_from'] ?? 'no-reply@rishtaywaali.com'));
@@ -98,6 +98,12 @@ function send_transactional_email(string $to, string $subject, string $text): bo
         'From' => 'Rishtaywaali <' . $from . '>',
         'Content-Type' => 'text/plain; charset=UTF-8',
     ];
+    if ($replyTo !== null) {
+        if (!filter_var($replyTo, FILTER_VALIDATE_EMAIL)) {
+            return false;
+        }
+        $headers['Reply-To'] = $replyTo;
+    }
     if (!mail($to, $subject, $text, $headers)) {
         error_log('Rishtaywaali: PHP mail did not accept a transactional email.');
         return false;
@@ -321,7 +327,7 @@ function page_end(): void
 {
     echo '</main><footer class="footer"><div>Amanah &middot; Trust, respect, and meaningful introductions</div><nav class="footer-links" aria-label="Policies and support">'
         . '<a href="info.php?page=terms">Terms</a><a href="info.php?page=privacy">Privacy</a>'
-        . '<a href="info.php?page=refunds">Refunds</a><a href="info.php?page=contact">Contact</a>'
+        . '<a href="info.php?page=refunds">Refunds</a><a href="contact.php">Contact Us</a>'
         . '<a href="info.php?page=help">Help / FAQ</a><a href="info.php?page=safety">Safety Center</a>'
         . '<a href="info.php?page=guidelines">Community Guidelines</a><a href="admin.php">Administration</a></nav></footer></body></html>';
 }

@@ -81,7 +81,7 @@ jobs:
           paths=(
             .htaccess app assets
             accept-wali.php admin-chat-review.php admin-moderation.php
-            admin-photo-review.php admin-reports.php admin-reset.php admin.php chat.php
+            admin-photo-review.php admin-reports.php admin-reset.php admin.php chat.php contact.php
             dashboard.php edit-profile.php homepage-photo.php index.php info.php
             interest-action.php interests.php invite-wali.php login.php logout.php
             messages.php profile-action.php profile-photo.php profile.php profiles.php

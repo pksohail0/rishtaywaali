@@ -1,4 +1,9 @@
 <?php
+if (($_GET['page'] ?? '') === 'contact') {
+    header('Location: contact.php', true, 302);
+    exit;
+}
+
 require __DIR__ . '/app/bootstrap.php';
 $user = current_user($pdo);
 $pages = [
@@ -21,16 +26,12 @@ $pages = [
         ['Requests', 'If a payment was duplicated, applied to the wrong account, or recorded incorrectly, request a review through Amanah’s published contact channel. A contact channel has not yet been configured in this MVP.'],
         ['Decision and timing', 'Eligibility, partial-month treatment, processing time, and the method for issuing an approved refund must be disclosed in the final policy. No refund outcome or processing time is promised by this draft.']
     ]],
-    'contact' => ['Contact Amanah', 'A verified support email, phone number, and response hours have not been configured in this MVP. Amanah should publish and verify those details before opening registration or taking payments.', [
-        ['Member support', 'For account, profile, privacy, or billing help, use the official contact details once they are published on this page. Do not send passwords, payment credentials, or identity documents through an unverified channel.'],
-        ['Safety reports', 'The current MVP has no in-app report/block workflow. If you are in immediate danger, contact local emergency services. Amanah must publish a monitored safety-reporting route before launch.']
-    ]],
     'help' => ['Help and FAQ', 'Quick answers about what the current Amanah MVP supports.', [
         ['Can I browse public profiles?', 'No. Public pages do not display member profiles. Eligible profile browsing requires an account with the appropriate approved, active partner plan and a member’s sharing enabled.'],
         ['How do payments work?', 'Payment processing is not connected. Administrators manually confirm payments and activate subscriptions for one month.'],
         ['Can members change profile sharing?', 'Yes. Members can turn partner sharing off or hide their profile in profile settings.'],
         ['Can partners message members?', 'No. Direct messaging is not included in this MVP.'],
-        ['How do I get support?', 'A verified contact channel is not configured yet. Contact and safety reporting need to be completed before public launch.']
+        ['How do I get support?', 'Use the Contact Us form linked in the footer.']
     ]],
     'safety' => ['Safety Center', 'Amanah is intended for respectful introductions. Use these precautions while the service’s reporting and verification features are still being developed.', [
         ['Protect personal information', 'Keep your home address, financial details, identity documents, passwords, and private contact details out of profile text and images. Arrange early conversations through trusted channels.'],
